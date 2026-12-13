@@ -1,0 +1,16 @@
+from machine import Pin
+import utime
+
+led = Pin(2, Pin.OUT)   # GPIO 2 = LED
+
+# Fibonacci sequence (keeps only the last two numbers to save memory)
+a, b = 1, 1
+while True:
+    # Blink for 1 second, then wait the Fibonacci seconds
+    led.on()
+    utime.sleep(1)
+    led.off()
+    utime.sleep(b)
+    
+    # Generate next Fibonacci number
+    a, b = b, a + b
